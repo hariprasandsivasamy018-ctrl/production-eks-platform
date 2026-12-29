@@ -138,3 +138,15 @@ resource "aws_route_table_association" "private" {
   route_table_id = aws_route_table.private.id
 }
 
+
+tags = {
+  Name                     = "${var.project_name}-public-${count.index + 1}"
+  Tier                     = "Public"
+  "kubernetes.io/role/elb" = "1"
+}
+
+tags = {
+  Name                              = "${var.project_name}-private-${count.index + 1}"
+  Tier                              = "Private"
+  "kubernetes.io/role/internal-elb" = "1"
+}
