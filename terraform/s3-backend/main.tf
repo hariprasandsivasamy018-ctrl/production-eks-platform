@@ -14,8 +14,13 @@ provider "aws" {
   region = var.aws_region
 }
 
+# S3 bucket for Terraform state
 resource "aws_s3_bucket" "terraform_state" {
   bucket = var.bucket_name
+
+  lifecycle {
+    prevent_destroy = true
+  }
 
   tags = {
     Name        = var.bucket_name
@@ -25,7 +30,7 @@ resource "aws_s3_bucket" "terraform_state" {
   }
 }
 
-# Enable bucket versioning
+# Enable versioning
 resource "aws_s3_bucket_versioning" "terraform_state" {
   bucket = aws_s3_bucket.terraform_state.id
 
@@ -34,7 +39,7 @@ resource "aws_s3_bucket_versioning" "terraform_state" {
   }
 }
 
-# Enable server-side encryption
+# Enable encryption
 resource "aws_s3_bucket_server_side_encryption_configuration" "terraform_state" {
   bucket = aws_s3_bucket.terraform_state.id
 
@@ -45,7 +50,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "terraform_state" 
   }
 }
 
-# Block all public access
+# Block public access
 resource "aws_s3_bucket_public_access_block" "terraform_state" {
   bucket = aws_s3_bucket.terraform_state.id
 
@@ -53,9 +58,4 @@ resource "aws_s3_bucket_public_access_block" "terraform_state" {
   block_public_policy     = true
   ignore_public_acls      = true
   restrict_public_buckets = true
-}
-
-# Prevent accidental deletion of the bucket
-resource "aws_s3_bucket" "terraform_state_protection" {
-  count = 0
 }
