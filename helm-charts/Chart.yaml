@@ -1,0 +1,7 @@
+
+apiVersion: v2
+name: production-eks-app
+description: Helm chart for Production EKS demo application
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
