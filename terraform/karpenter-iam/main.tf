@@ -50,3 +50,22 @@ resource "aws_iam_role" "karpenter_controller" {
     ManagedBy = "Terraform"
   }
 }
+
+resource "aws_iam_role_policy" "karpenter_pass_node_role" {
+  name = "${var.cluster_name}-karpenter-pass-node-role"
+  role = aws_iam_role.karpenter_controller.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["iam:PassRole"]
+      Resource = var.karpenter_node_role_arn
+      Condition = {
+        StringEquals = {
+          "iam:PassedToService" = "ec2.amazonaws.com"
+        }
+      }
+    }]
+  })
+}
