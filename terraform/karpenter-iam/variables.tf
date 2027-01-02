@@ -25,3 +25,8 @@ variable "oidc_issuer" {
   description = "OIDC issuer hostpath without https://"
   type        = string
 }
+
+variable "karpenter_node_role_arn" {
+  description = "IAM role ARN used by Karpenter EC2 nodes"
+  type        = string
+}
