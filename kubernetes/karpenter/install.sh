@@ -3,7 +3,7 @@
 set -euo pipefail
 
 # Configuration
-CLUSTER_NAME="${CLUSTER_NAME:-production-eks-cluster}"
+CLUSTER_NAME="${CLUSTER_NAME:-demo-eks}"
 AWS_REGION="${AWS_REGION:-us-east-1}"
 KARPENTER_VERSION="${KARPENTER_VERSION:-1.16.0}"
 KARPENTER_NAMESPACE="karpenter"
