@@ -9,16 +9,15 @@ spec:
   role: REPLACE_WITH_YOUR_KARPENTER_NODE_ROLE
 
   amiSelectorTerms:
-    - alias: al2023@v20240807
+    - alias: al2023@latest
 
   subnetSelectorTerms:
     - tags:
-        karpenter.sh/discovery: production-eks-cluster
+        karpenter.sh/discovery: demo-eks
 
   securityGroupSelectorTerms:
-    - tags:
-        karpenter.sh/discovery: production-eks-cluster
+    - id: sg-0a6fc817351ece569
 
   tags:
-    Project: production-eks
+    Project: demo-eks
     ManagedBy: Karpenter
